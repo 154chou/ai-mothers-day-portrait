@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI 母親節紀念肖像產生器" />
+    <title>AI 母親節紀念肖像產生器</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="choices.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">MOTHER'S DAY · PORTRAIT MAKER</p>
+          <h1>AI 母親節<br /><span>紀念肖像產生器</span></h1>
+          <p class="intro">把你眼中最真實、最熟悉的媽媽，化成一張充滿生活感的溫暖插畫。</p>
+          <div class="hero-note"><span>✦</span> 越仔細描述，越容易畫出「就是她」的感覺。</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="spark spark-one">✦</div><div class="spark spark-two">✿</div>
+          <div class="portrait"><div class="hair"></div><div class="ear"></div><div class="face"><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="smile"></i></div><div class="glasses"><b></b><b></b><em></em></div><div class="neck"></div><div class="body"><div class="collar"></div><div class="flower">✿</div></div></div>
+          <div class="leaf leaf-one">●</div><div class="leaf leaf-two">●</div>
+        </div>
+      </header>
+
+      <section class="how-to">
+        <span class="step-number">01</span><p>填寫你觀察到的細節</p><span class="line"></span>
+        <span class="step-number">02</span><p>產生專屬的繪圖提示詞</p><span class="line"></span>
+        <span class="step-number">03</span><p>貼到 ChatGPT 開始創作</p>
+      </section>
+
+      <div class="workspace">
+        <form id="portrait-form" class="form-panel">
+          <div class="section-title"><span>✿</span><div><p>DESCRIBE HER</p><h2>好好描述媽媽</h2></div></div>
+          <p class="form-hint">不需要寫得很漂亮，寫出你平常看見的她就好。帶有 <b>＊</b> 的欄位建議填寫。</p>
+
+          <fieldset>
+            <legend>媽媽的具體外貌 <small>＊</small></legend>
+            <p class="choice-help">先選最接近的特徵；沒有合適的選項時，再補充。</p>
+            <div class="choice-grid">
+              <label>年齡感<select data-label="年齡感"><option value="">請選擇</option><option>30 多歲</option><option>40 多歲</option><option>50 多歲</option><option>60 多歲</option><option>70 歲以上</option></select></label><label>臉型<select data-label="臉型"><option value="">請選擇</option><option>圓臉</option><option>鵝蛋臉</option><option>方臉</option><option>長臉</option></select></label>
+              <label>頭髮顏色<select data-label="頭髮顏色"><option value="">請選擇</option><option>黑色</option><option>深棕色</option><option>灰色</option><option>灰白夾雜</option><option>自然白髮</option><option>染髮</option></select></label><label>髮型<select data-label="髮型"><option value="">請選擇</option><option>短髮</option><option>及肩髮</option><option>長髮</option><option>馬尾</option><option>盤髮</option><option>捲髮</option></select></label>
+              <label>眼睛<select data-label="眼睛"><option value="">請選擇</option><option>大而明亮</option><option>細長</option><option>圓圓的</option><option>單眼皮</option><option>雙眼皮</option><option>笑起來彎彎的</option></select></label><label>眉毛<select data-label="眉毛"><option value="">請選擇</option><option>濃眉</option><option>細眉</option><option>自然眉</option><option>彎眉</option><option>平眉</option></select></label>
+              <label>眼鏡<select data-label="眼鏡"><option value="">請選擇</option><option>不戴眼鏡</option><option>方框眼鏡</option><option>圓框眼鏡</option><option>無框眼鏡</option><option>老花眼鏡</option></select></label><label>身材<select data-label="身材"><option value="">請選擇</option><option>嬌小</option><option>纖細</option><option>勻稱</option><option>高挑</option><option>豐潤</option></select></label>
+            </div>
+            <label for="appearance">其他重要外貌細節：眼鏡顏色、酒窩、鼻子、嘴巴或最像她的地方</label><textarea id="appearance" data-label="其他外貌細節" placeholder="例如：戴深紅色方框眼鏡，笑起來右邊有酒窩。"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>媽媽平常的穿著</legend>
+            <div class="choice-grid"><label>常穿服裝<select data-label="常穿服裝"><option value="">請選擇</option><option>T-shirt 與長褲</option><option>襯衫與長褲</option><option>洋裝或長裙</option><option>居家服</option><option>運動服</option><option>工作制服</option><option>圍裙</option></select></label><label>喜歡的顏色<select data-label="喜歡的衣服顏色"><option value="">請選擇</option><option>黑色</option><option>白色</option><option>藍色</option><option>粉紅色</option><option>紫色</option><option>大地色</option><option>花色</option></select></label></div>
+            <label for="clothing">常見配件、工作服或其他穿著細節</label>
+            <textarea id="clothing" data-label="媽媽平常的穿著" placeholder="例如：在家常穿淡紫色棉質上衣和寬鬆長褲，做菜時會繫上有小花圖案的圍裙。"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>媽媽的個性與生活 <small>＊</small></legend>
+            <p class="choice-help">可複選她最像的幾項。</p><div class="chip-choices" data-label="媽媽的個性與生活"><label><input type="checkbox" value="爽朗熱情">爽朗熱情</label><label><input type="checkbox" value="溫柔細心">溫柔細心</label><label><input type="checkbox" value="幽默愛笑">幽默愛笑</label><label><input type="checkbox" value="勤勞能幹">勤勞能幹</label><label><input type="checkbox" value="喜歡做菜">喜歡做菜</label><label><input type="checkbox" value="喜歡烘焙">喜歡烘焙</label><label><input type="checkbox" value="喜歡種花">喜歡種花</label><label><input type="checkbox" value="喜歡追劇">喜歡追劇</label><label><input type="checkbox" value="喜歡閱讀">喜歡閱讀</label><label><input type="checkbox" value="喜歡運動或散步">喜歡運動或散步</label></div>
+            <label for="personality">她的工作、休假或其他喜好</label>
+            <textarea id="personality" data-label="媽媽的個性與生活" placeholder="例如：個性爽朗又細心，喜歡種花、看韓劇和烘焙；放假最常在陽台照顧植物。"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>媽媽的神韻</legend>
+            <div class="choice-grid"><label>面對鏡頭時<select data-label="面對鏡頭時"><option value="">請選擇</option><option>大方微笑</option><option>有點害羞</option><option>表情自然</option><option>喜歡比 YA</option></select></label><label>最自然的樣子<select data-label="最自然的樣子"><option value="">請選擇</option><option>一邊做家事一邊唱歌</option><option>坐著休息喝茶</option><option>專心做菜</option><option>照顧植物</option><option>看書或追劇</option><option>工作中</option></select></label></div>
+            <label for="spirit">笑起來或說話時最有特色的地方</label>
+            <textarea id="spirit" data-label="媽媽的神韻" placeholder="例如：拍照時有點害羞，但一笑眼睛會彎彎的；做家事時常一邊哼歌。"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>最熟悉的生活場景</legend>
+            <div class="choice-grid"><label>最常出現的地方<select data-label="最熟悉的生活場景"><option value="">請選擇</option><option>客廳</option><option>廚房</option><option>餐桌旁</option><option>陽台</option><option>花園</option><option>書房</option><option>辦公室</option><option>工作場所</option></select></label><label>場景中的重要物品<select data-label="場景重要物品"><option value="">請選擇</option><option>沙發</option><option>餐桌</option><option>咖啡杯或保溫瓶</option><option>綠色植物</option><option>書櫃</option><option>料理工具</option><option>電腦或文件</option></select></label></div>
+            <label for="scene">背景顏色、家具或其他場景細節</label>
+            <textarea id="scene" data-label="媽媽最熟悉的生活場景" placeholder="例如：採光很好的廚房，淺木色餐桌上有一杯熱茶，窗邊放著幾盆綠色植物。"></textarea>
+          </fieldset>
+          <fieldset>
+            <legend>最有辨識度的小細節</legend>
+            <p class="choice-help">可複選她最有代表性的習慣。</p><div class="chip-choices" data-label="媽媽最有辨識度的小細節"><label><input type="checkbox" value="常把頭髮塞耳後">把頭髮塞耳後</label><label><input type="checkbox" value="習慣戴手錶">戴手錶</label><label><input type="checkbox" value="常拿保溫瓶">拿保溫瓶</label><label><input type="checkbox" value="常捧著咖啡">捧著咖啡</label><label><input type="checkbox" value="習慣背固定的包包">背固定的包包</label><label><input type="checkbox" value="喜歡盤腿坐">盤腿坐</label><label><input type="checkbox" value="喜歡把腳縮在沙發上">把腳縮在沙發上</label><label><input type="checkbox" value="喜歡哼歌">喜歡哼歌</label></div>
+            <label for="details">其他專屬於她的小動作或物品</label>
+            <textarea id="details" data-label="最有辨識度的小細節" placeholder="例如：習慣把頭髮塞到耳後，左手戴銀色手錶，常捧著保溫瓶。"></textarea>
+          </fieldset>
+          <fieldset class="message-fieldset">
+            <legend>孩子眼中的媽媽</legend>
+            <div class="choice-grid"><label>她最棒的地方<select data-label="孩子覺得媽媽最棒的地方"><option value="">請選擇</option><option>總是照顧家人</option><option>很會傾聽</option><option>做菜很好吃</option><option>很努力工作</option><option>永遠支持我</option><option>讓家裡充滿笑聲</option></select></label><label>想對她說<select data-label="孩子最想對媽媽說"><option value="">請選擇</option><option>謝謝妳</option><option>我愛妳</option><option>妳辛苦了</option><option>請多照顧自己</option><option>妳是最棒的媽媽</option></select></label></div>
+            <label for="message">想再加上一句自己的話嗎？</label>
+            <textarea id="message" data-label="孩子眼中的媽媽" placeholder="例如：謝謝妳總是記得我們每一個人的喜好，家裡有妳就很安心。"></textarea>
+          </fieldset>
+        </form>
+
+        <aside class="prompt-panel">
+          <div class="prompt-sticky">
+            <div class="prompt-heading"><div><p>YOUR IMAGE PROMPT</p><h2>專屬繪圖提示詞</h2></div><span class="prompt-icon">✦</span></div>
+            <p class="prompt-description">填完表單後，這裡會自動整理成可直接使用的提示詞。</p>
+            <div id="prompt-output" class="prompt-output" aria-live="polite"></div>
+            <p id="field-count" class="field-count">已填寫 0 / 7 個欄位</p>
+            <div class="actions">
+              <button id="copy-button" class="button button-secondary" type="button"><span>▣</span> 複製提示詞</button>
+              <button id="chatgpt-button" class="button button-primary" type="button"><span>↗</span> 前往 ChatGPT 創作</button>
+            </div>
+            <p class="privacy-note">你的描述只會保留在這個瀏覽器頁面中。</p>
+          </div>
+        </aside>
+      </div>
+      <footer>為媽媽留下一張，只有你看得懂的紀念肖像。<span>♥</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status">已複製提示詞</div>
+    <script src="script.js"></script>
+  </body>
+</html>
